@@ -1,15 +1,12 @@
 import {
   App,
-  Editor,
-  MarkdownView,
   Modal,
   Notice,
   Plugin,
   TFile,
-  WorkspaceLeaf,
 } from "obsidian";
 
-import { SwimLanePlannerSettings, CanvasData } from "./types";
+import { CanvasData, SwimLanePlannerSettings } from "./types";
 import { DEFAULT_SETTINGS } from "./settings";
 import { SwimLanePlannerSettingTab } from "./settings-tab";
 import { CanvasManager } from "./canvas/canvas-manager";

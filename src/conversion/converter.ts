@@ -92,7 +92,7 @@ export class Converter {
 
   generatePreview(canvas: CanvasData): ConversionPreview {
     const lanes = this.canvasManager.getSwimLanes(canvas);
-    const laneNames = canvas.metadata?.name ?? "Canvas";
+    const laneNames = "Canvas";
 
     let featureCount = 0;
     let riskCount = 0;

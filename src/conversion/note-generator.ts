@@ -73,19 +73,19 @@ export class NoteGenerator {
       "prototype-cards":
         protoCards.length > 0
           ? protoCards
-              .map((c) => `- [[${c.data.noteName}]] — ${extractTitle(c.node.text)}`)
+              .map((c) => `- [[${c.data.noteName}]] — ${extractTitle(c.node.type === 'text' ? c.node.text : c.node.file)}`)
               .join("\n")
           : "- (None defined yet)",
       "mvp-cards":
         mvpCards.length > 0
           ? mvpCards
-              .map((c) => `- [[${c.data.noteName}]] — ${extractTitle(c.node.text)}`)
+              .map((c) => `- [[${c.data.noteName}]] — ${extractTitle(c.node.type === 'text' ? c.node.text : c.node.file)}`)
               .join("\n")
           : "- (None defined yet)",
       "vision-cards":
         visionCards.length > 0
           ? visionCards
-              .map((c) => `- [[${c.data.noteName}]] — ${extractTitle(c.node.text)}`)
+              .map((c) => `- [[${c.data.noteName}]] — ${extractTitle(c.node.type === 'text' ? c.node.text : c.node.file)}`)
               .join("\n")
           : "- (None defined yet)",
       "dependencies-list":
@@ -124,8 +124,8 @@ export class NoteGenerator {
     const canvasLink = `[[${canvasName}]]`;
     const parentLaneLink = `[[${sanitizeFilename(card.lane.swimLaneData?.featureArea ?? "Unknown")}]]`;
 
-    const title = extractTitle(card.node.text);
-    const body = extractBody(card.node.text);
+    const title = extractTitle(card.node.type === 'text' ? card.node.text : card.node.file);
+    const body = extractBody(card.node.type === 'text' ? card.node.text : card.node.file);
 
     // Dependency section for feature notes
     const depsSection =

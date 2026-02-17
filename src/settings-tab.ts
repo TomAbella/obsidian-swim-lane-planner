@@ -1,13 +1,18 @@
-import { App, PluginSettingTab, Setting } from "obsidian";
-import SwimLanePlannerPlugin from "../main";
-import { TemplateType } from "./types";
+import { App, Modal, PluginSettingTab, Setting } from "obsidian";
+import { TemplateType, SwimLanePlannerSettings } from "./types";
 import { DEFAULT_SETTINGS } from "./settings";
 
-export class SwimLanePlannerSettingTab extends PluginSettingTab {
-  plugin: SwimLanePlannerPlugin;
+// Forward declaration to avoid circular import
+interface PluginWithSettings {
+  settings: SwimLanePlannerSettings;
+  saveSettings(): Promise<void>;
+}
 
-  constructor(app: App, plugin: SwimLanePlannerPlugin) {
-    super(app, plugin);
+export class SwimLanePlannerSettingTab extends PluginSettingTab {
+  plugin: PluginWithSettings;
+
+  constructor(app: App, plugin: PluginWithSettings) {
+    super(app, plugin as any);
     this.plugin = plugin;
   }
 
@@ -238,7 +243,7 @@ export class SwimLanePlannerSettingTab extends PluginSettingTab {
     // ---- Templates ----
     containerEl.createEl("h2", { text: "Templates" });
     containerEl.createEl("p", {
-      text: "Customize the note templates. Use {{variable}} placeholders - see documentation for available variables.",
+      text: "Customize the note templates. Use {{variable}} placeholders.",
       cls: "setting-item-description",
     });
 
@@ -256,8 +261,7 @@ export class SwimLanePlannerSettingTab extends PluginSettingTab {
         .setName(label)
         .addButton((btn) =>
           btn.setButtonText("Edit").onClick(() => {
-            // Open template editor modal
-            const modal = new TemplateEditorModal(
+            new TemplateEditorModal(
               this.app,
               label,
               this.plugin.settings.templates[key],
@@ -265,16 +269,12 @@ export class SwimLanePlannerSettingTab extends PluginSettingTab {
                 this.plugin.settings.templates[key] = updated;
                 await this.plugin.saveSettings();
               }
-            );
-            modal.open();
+            ).open();
           })
         )
         .addButton((btn) =>
           btn.setButtonText("Reset").onClick(async () => {
-            // Import defaults lazily to avoid circular dep
-            const { DEFAULT_SETTINGS } = await import("./settings");
-            this.plugin.settings.templates[key] =
-              DEFAULT_SETTINGS.templates[key];
+            this.plugin.settings.templates[key] = DEFAULT_SETTINGS.templates[key];
             await this.plugin.saveSettings();
           })
         );
@@ -283,10 +283,8 @@ export class SwimLanePlannerSettingTab extends PluginSettingTab {
 }
 
 // ============================================================
-// Simple Template Editor Modal (inline)
+// Template Editor Modal
 // ============================================================
-
-import { Modal } from "obsidian";
 
 class TemplateEditorModal extends Modal {
   private label: string;
