@@ -1,0 +1,11 @@
+{
+  "id": "swim-lane-planner",
+  "name": "Swim Lane Planner",
+  "version": "0.1.0",
+  "minAppVersion": "1.4.0",
+  "description": "Visual swim lane planning on Canvas with structured note conversion. Plan features across Prototype/MVP/Vision maturity levels, then convert cards to typed, linked markdown notes.",
+  "author": "Tom Abella",
+  "authorUrl": "https://github.com/TomAbella",
+  "fundingUrl": "",
+  "isDesktopOnly": false
+}
